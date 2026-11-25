@@ -1,0 +1,95 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BlockRenderer from "./BlockRenderer.astro";
+import { t, run, type Locale } from "../i18n";
+import type { Project } from "../lib/types";
+
+interface Props {
+  project: Project;
+  lang: Locale;
+}
+
+const { project, lang } = Astro.props;
+const i = t(lang);
+const home = lang === "zh" ? "/zh/#work" : "/#work";
+const taglineZh = lang === "zh" && project.taglineZh;
+const tagline = taglineZh ? run(lang, project.taglineZh) : run("en", project.tagline);
+const isRepo = project.domain.startsWith("https://github.com/");
+---
+
+<Layout
+  title={`${project.name} | Steven Wu`}
+  description={taglineZh ? project.taglineZh : project.tagline}
+  lang={lang}
+>
+  <article class="px-6 pb-24 pt-32">
+    <div class="mx-auto max-w-3xl">
+      <a
+        href={home}
+        class="inline-flex items-center gap-1 text-sm text-text-secondary transition-colors hover:text-accent"
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path>
+        </svg>
+        {i.project.back}
+      </a>
+
+      <header class="mt-8">
+        <div class="flex items-center gap-3 text-sm text-text-secondary" lang="en">
+          <span class="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium">
+            {project.category}
+          </span>
+          <span class="rounded-full border border-green-800 bg-green-900/30 px-2.5 py-0.5 text-xs font-medium text-green-400">
+            {project.status}
+          </span>
+        </div>
+        <h1 class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl" lang="en">
+          {project.name}
+        </h1>
+        <p class="mt-4 text-xl leading-relaxed text-text-secondary" lang={taglineZh ? undefined : "en"}>
+          {tagline}
+        </p>
+        {
+          project.domain && (
+            <div class="mt-6">
+              <a
+                href={project.domain}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+              >
+                {isRepo ? "GitHub" : i.project.visit}
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                </svg>
+              </a>
+            </div>
+          )
+        }
+      </header>
+
+      <div class="mt-12" lang="en">
+        <BlockRenderer blocks={project.content} />
+      </div>
+
+      {
+        project.techStack.length > 0 && (
+          <div class="mt-12">
+            <h2 class="text-lg font-semibold">{i.project.tech}</h2>
+            <div class="mt-4 flex flex-wrap gap-2" lang="en">
+              {project.techStack.map((tech) => (
+                <span class="rounded-md border border-border bg-surface px-3 py-1 font-mono text-sm text-text-secondary">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        )
+      }
+
+      <p class="mt-12 text-sm text-text-secondary">
+        {i.project.details_available}
+      </p>
+    </div>
+  </article>
+</Layout>

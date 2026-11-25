@@ -1,15 +1,76 @@
 ---
-import type { Block } from "../lib/types";
+import type { Block, RichTextSpan } from "../lib/types";
 
 interface Props {
   blocks: Block[];
 }
 
 const { blocks } = Astro.props;
+
+type Group = { list: Block[] } | { block: Block };
+
+// Consecutive bullets share one list.
+const groups: Group[] = [];
+for (const block of blocks) {
+  const last = groups.at(-1);
+  if (block.type === "bulleted_list_item") {
+    if (last && "list" in last) last.list.push(block);
+    else groups.push({ list: [block] });
+  } else {
+    groups.push({ block });
+  }
+}
+
+function spans(block: Block): RichTextSpan[] {
+  return block.richText?.length ? block.richText : [{ text: block.text, bold: false }];
+}
+
+// A Chinese name inside English prose stays on one line.
+function parts(text: string): { text: string; han: boolean }[] {
+  return text
+    .split(/(\p{Script=Han}+)/u)
+    .filter(Boolean)
+    .map((part) => ({ text: part, han: /^\p{Script=Han}+$/u.test(part) }));
+}
 ---
 
 {
-  blocks.map((block) => {
+  groups.map((group) => {
+    const rich = (block: Block) =>
+      spans(block).map((span) =>
+        span.link ? (
+          <a
+            href={span.link}
+            class="text-accent underline underline-offset-4 transition-colors hover:text-accent-hover"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {span.text}
+          </a>
+        ) : span.bold ? (
+          <strong class="font-semibold text-text">{span.text}</strong>
+        ) : (
+          parts(span.text).map((part) =>
+            part.han ? <span class="num" lang="zh-Hant-TW">{part.text}</span> : part.text,
+          )
+        ),
+      );
+
+    if ("list" in group) {
+      return (
+        <ul class="mt-4 space-y-3">
+          {group.list.map((block) => (
+            <li class="flex gap-3 leading-relaxed text-text-secondary">
+              <span class="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-accent/70" aria-hidden="true" />
+              <span class="min-w-0 text-pretty">{rich(block)}</span>
+            </li>
+          ))}
+        </ul>
+      );
+    }
+
+    const { block } = group;
+
     if (block.type === "heading_2") {
       return (
         <h2 class="mt-12 text-2xl font-bold tracking-tight first:mt-0">
@@ -24,35 +85,7 @@ const { blocks } = Astro.props;
 
     if (block.type === "paragraph") {
       if (!block.text) return null;
-      return (
-        <p class="mt-4 leading-relaxed text-text-secondary">{block.text}</p>
-      );
-    }
-
-    if (block.type === "bulleted_list_item") {
-      return (
-        <li class="mt-2 flex gap-2 text-text-secondary">
-          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-          <span>
-            {block.richText?.map((span) =>
-              span.bold ? (
-                <strong class="font-semibold text-text">{span.text}</strong>
-              ) : span.link ? (
-                <a
-                  href={span.link}
-                  class="text-accent underline underline-offset-2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {span.text}
-                </a>
-              ) : (
-                span.text
-              ),
-            )}
-          </span>
-        </li>
-      );
+      return <p class="mt-4 leading-relaxed text-text-secondary">{rich(block)}</p>;
     }
 
     if (block.type === "divider") {

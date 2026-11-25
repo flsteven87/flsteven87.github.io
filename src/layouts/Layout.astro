@@ -14,7 +14,7 @@ const { title, description, lang = "en" } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang} class="bg-bg text-text">
+<html lang={lang === "zh" ? "zh-Hant-TW" : "en"} class="bg-bg text-text">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,7 +30,7 @@ const { title, description, lang = "en" } = Astro.props;
   </head>
   <body class="min-h-screen font-sans antialiased">
     <Header lang={lang} />
-    <main>
+    <main class={lang === "zh" ? "zh-phrase" : undefined}>
       <slot />
     </main>
     <Footer lang={lang} />

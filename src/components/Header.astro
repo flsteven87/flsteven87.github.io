@@ -1,5 +1,6 @@
 ---
 import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { t as copy } from "../i18n";
 
 interface Props {
   lang: "en" | "zh";
@@ -7,12 +8,7 @@ interface Props {
 
 const { lang } = Astro.props;
 
-const nav = {
-  en: { about: "About", work: "Work", contact: "Contact" },
-  zh: { about: "關於", work: "作品", contact: "聯絡" },
-};
-
-const t = nav[lang];
+const t = copy(lang).nav;
 const prefix = lang === "zh" ? "/zh" : "";
 ---
 
@@ -22,26 +18,32 @@ const prefix = lang === "zh" ? "/zh" : "";
   <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
     <a
       href={`${prefix}/`}
-      class="text-lg font-semibold tracking-tight text-text"
+      class="whitespace-nowrap text-lg font-semibold tracking-tight text-text"
     >
       Steven Wu
     </a>
-    <div class="flex items-center gap-6">
+    <div class="flex items-center gap-5 sm:gap-6">
       <a
         href={`${prefix}/#about`}
-        class="text-sm text-text-secondary transition-colors hover:text-text"
+        class="hidden text-sm text-text-secondary transition-colors hover:text-text sm:inline"
       >
         {t.about}
       </a>
       <a
+        href={`${prefix}/#experience`}
+        class="hidden text-sm text-text-secondary transition-colors hover:text-text sm:inline"
+      >
+        {t.experience}
+      </a>
+      <a
         href={`${prefix}/#work`}
-        class="text-sm text-text-secondary transition-colors hover:text-text"
+        class="hidden text-sm text-text-secondary transition-colors hover:text-text sm:inline"
       >
         {t.work}
       </a>
       <a
         href={`${prefix}/#contact`}
-        class="text-sm text-text-secondary transition-colors hover:text-text"
+        class="hidden text-sm text-text-secondary transition-colors hover:text-text sm:inline"
       >
         {t.contact}
       </a>

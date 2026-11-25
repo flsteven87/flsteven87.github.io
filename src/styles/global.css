@@ -13,6 +13,50 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
+html {
+  text-autospace: normal;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+:lang(zh) {
+  line-break: strict;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+:lang(zh) .zh-phrase {
+  word-break: keep-all;
+}
+
+.num {
+  white-space: nowrap;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 [data-animate] {
   opacity: 0;
   transform: translateY(20px);
@@ -32,4 +76,12 @@
 
 [data-animate]:nth-child(3) {
   transition-delay: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-animate] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

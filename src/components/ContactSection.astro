@@ -6,9 +6,11 @@ interface Props {
   linkedin: string;
   github?: string;
   cta: string;
+  resumeCta: string;
+  resumeUrl: string;
 }
 
-const { title, description, email, linkedin, github, cta } = Astro.props;
+const { title, description, email, linkedin, github, cta, resumeCta, resumeUrl } = Astro.props;
 ---
 
 <section id="contact" class="px-6 py-24" data-animate>
@@ -21,6 +23,14 @@ const { title, description, email, linkedin, github, cta } = Astro.props;
         class="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
       >
         {cta}
+      </a>
+      <a
+        href={resumeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium text-text-secondary transition-colors hover:border-accent hover:text-accent"
+      >
+        {resumeCta}
       </a>
       <a
         href={linkedin}

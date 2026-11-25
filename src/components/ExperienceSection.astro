@@ -1,0 +1,60 @@
+---
+interface Role {
+  company: string;
+  role: string;
+  dates: string;
+  context: string;
+  bullets: readonly string[];
+}
+
+interface Props {
+  title: string;
+  roles: readonly Role[];
+  resumeCta: string;
+  resumeUrl: string;
+}
+
+const { title, roles, resumeCta, resumeUrl } = Astro.props;
+---
+
+<section id="experience" class="px-6 py-24">
+  <div class="mx-auto max-w-3xl">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2" data-animate>
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+      <a
+        href={resumeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
+      >
+        {resumeCta}
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7m0 0H8m9 0v9"></path>
+        </svg>
+      </a>
+    </div>
+
+    <ol class="mt-12 divide-y divide-border/60">
+      {
+        roles.map((r) => (
+          <li class="py-8 first:pt-0 last:pb-0" data-animate>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 class="text-xl font-semibold tracking-tight">{r.company}</h3>
+              <p class="num text-sm tabular-nums text-text-secondary">{r.dates}</p>
+            </div>
+            <p class="mt-1 font-medium text-text">{r.role}</p>
+            <p class="mt-1 text-sm text-text-secondary">{r.context}</p>
+            <ul class="mt-4 space-y-2.5 leading-relaxed text-text-secondary">
+              {r.bullets.map((b) => (
+                <li class="flex gap-3">
+                  <span class="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-accent/70" aria-hidden="true" />
+                  <span class="min-w-0">{b}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
