@@ -23,30 +23,16 @@ const prefix = lang === "zh" ? "/zh" : "";
       Steven Wu
     </a>
     <div class="flex items-center gap-5 sm:gap-6">
-      <a
-        href={`${prefix}/#about`}
-        class="hidden text-sm text-text-secondary transition-colors hover:text-text sm:inline"
-      >
-        {t.about}
-      </a>
-      <a
-        href={`${prefix}/#experience`}
-        class="hidden text-sm text-text-secondary transition-colors hover:text-text sm:inline"
-      >
-        {t.experience}
-      </a>
-      <a
-        href={`${prefix}/#work`}
-        class="hidden text-sm text-text-secondary transition-colors hover:text-text sm:inline"
-      >
-        {t.work}
-      </a>
-      <a
-        href={`${prefix}/#contact`}
-        class="hidden text-sm text-text-secondary transition-colors hover:text-text sm:inline"
-      >
-        {t.contact}
-      </a>
+      {
+        (["build", "work", "about", "experience", "contact"] as const).map((id) => (
+          <a
+            href={`${prefix}/#${id}`}
+            class="hidden whitespace-nowrap text-sm text-text-secondary transition-colors hover:text-text md:inline"
+          >
+            {t[id]}
+          </a>
+        ))
+      }
       <LanguageSwitcher lang={lang} />
     </div>
   </nav>

@@ -6,7 +6,7 @@ export type Locale = "en" | "zh";
 type Copy = typeof en;
 
 // Head metadata and link targets stay as written; everything else is a text run.
-const SKIP = new Set(["meta", "email", "linkedin", "github", "url", "resume_url"]);
+const SKIP = new Set(["meta", "email", "linkedin", "github", "url", "resume_url", "report_url", "value"]);
 
 /** Keep the last two words of a sentence-length run together, so no line ends on one word. */
 function tieLastWord(text: string): string {

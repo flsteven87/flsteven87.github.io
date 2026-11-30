@@ -1,4 +1,6 @@
 ---
+import { existsSync } from "node:fs";
+
 interface Props {
   name: string;
   tagline: string;
@@ -12,15 +14,32 @@ interface Props {
 
 const { name, tagline, domain, techStack, category, slug, cta, lang } =
   Astro.props;
+// A card shows a screenshot when public/projects/<slug>.webp exists.
+const image = existsSync(`${process.cwd()}/public/projects/${slug}.webp`)
+  ? `/projects/${slug}.webp`
+  : "";
 const prefix = lang === "zh" ? "/zh" : "";
 const href = `${prefix}/projects/${slug}`;
 const hostname = domain ? new URL(domain).hostname : "";
 ---
 
-<a href={href} class="group block" data-animate>
+<a href={href} class:list={["group block", !image && "sm:col-span-2"]} data-animate>
   <article
-    class="rounded-xl border border-border bg-surface p-6 transition-all duration-200 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/5 sm:p-8"
+    class="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-all duration-200 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/5"
   >
+    {
+      image && (
+        <img
+          src={image}
+          alt=""
+          width="1280"
+          height="800"
+          loading="lazy"
+          class="block aspect-[16/10] w-full border-b border-border object-cover object-top"
+        />
+      )
+    }
+    <div class="flex flex-1 flex-col p-6">
     <div class="flex items-center gap-3 text-sm text-text-secondary">
       <span
         class="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium"
@@ -31,7 +50,7 @@ const hostname = domain ? new URL(domain).hostname : "";
     </div>
 
     <h3
-      class="mt-4 text-xl font-semibold tracking-tight transition-colors group-hover:text-accent sm:text-2xl"
+      class="mt-4 text-xl font-semibold tracking-tight transition-colors group-hover:text-accent"
     >
       {name}
     </h3>
@@ -42,22 +61,22 @@ const hostname = domain ? new URL(domain).hostname : "";
 
     <div class="mt-5 flex flex-wrap gap-2">
       {
-        techStack.slice(0, 6).map((tech) => (
+        techStack.slice(0, 3).map((tech) => (
           <span class="rounded-md bg-bg px-2 py-1 font-mono text-xs text-text-secondary">
             {tech}
           </span>
         ))
       }
       {
-        techStack.length > 6 && (
+        techStack.length > 3 && (
           <span class="rounded-md bg-bg px-2 py-1 font-mono text-xs text-text-secondary">
-            +{techStack.length - 6}
+            +{techStack.length - 3}
           </span>
         )
       }
     </div>
 
-    <div class="mt-6 flex items-center gap-1 text-sm font-medium text-accent">
+    <div class="mt-auto flex items-center gap-1 pt-6 text-sm font-medium text-accent">
       {cta}
       <svg
         class="h-4 w-4 transition-transform group-hover:translate-x-1"
@@ -71,6 +90,7 @@ const hostname = domain ? new URL(domain).hostname : "";
           stroke-linejoin="round"
           d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
       </svg>
+    </div>
     </div>
   </article>
 </a>

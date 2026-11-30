@@ -5,9 +5,10 @@ export const en = {
       "Technical cofounder and AI engineer in Taipei. Cofounder and tech lead at NexRex, founder of AIthentic, where I built Replai and ReadShore.",
   },
   nav: {
+    build: "How I Build",
+    work: "Work",
     about: "About",
     experience: "Experience",
-    work: "Work",
     contact: "Contact",
   },
   hero: {
@@ -21,9 +22,7 @@ export const en = {
     title: "About Me",
     bio: [
       "At NexRex I lead architecture for a training platform for runners and coaches, which I co-built with my cofounder. At AIthentic, my own company, I built Replai, where teams build, test and publish AI support agents, and ReadShore, a subscription iOS reading app with an agent that answers from what you saved.",
-      "I build with Claude Code and Codex agents running in parallel, each in its own worktree, under a harness I maintain: shared skills, command guards, cross-model review and release checks. In the twelve months to November 2026 that came to more than 14,000 contributions on my personal GitHub account and four independent products, plus over 2,000 merged pull requests at NexRex on a separate work account.",
-      "A lot of that work makes products usable by other people's agents. I have built or taken to production five MCP servers: NexRex (33 tools), Replai (103 tools), ReadShore, TKT Manager (11 tools) and the open-source llm-wiki-mcp. Three of them have their own task evals.",
-      "Before this I spent seven years in data and analytics. At Appier I tracked down ad fraud across more than 300 campaigns and saved over $1 million. At Novo Nordisk I led the project that gave about 10,000 healthcare organizations one shared key across four departments, and designed the Snowflake warehouse that cut reporting time by 80%. I studied psychology at National Taiwan University.",
+      "Much of that work makes products usable by other people's agents: I have built or taken to production five MCP servers, including the open-source llm-wiki-mcp. Before this I spent seven years in data and analytics at Appier and Novo Nordisk, and I studied psychology at National Taiwan University.",
     ],
     skills_title: "What I Work With",
     skills: [
@@ -55,7 +54,6 @@ export const en = {
           "Co-built NexRex with my cofounder: a coach web console, iOS and Android athlete apps under two brands, a Python backend, activity imports from Strava, Garmin and Apple Health, and an AI coach.",
           "Rebuilt the AI coach as one LangGraph agent in place of a legacy multi-agent system, with each athlete's history, long-term memory and human approval before it changes a training plan.",
           "Built Agent Studio, where coaches describe their methods in a guided interview, preview the agent and publish a version for their athletes.",
-          "Took the 33-tool MCP server from alpha to production, and wrote 65 of the platform's 72 architecture decision records.",
         ],
       },
       {
@@ -66,7 +64,6 @@ export const en = {
         bullets: [
           "Built Replai, a SaaS where teams build AI support agents from their documents, websites and GitHub repositories, connect a web widget or LINE, and approve drafts or take over in a shared inbox. NexRex runs its LINE support on it.",
           "Shipped ReadShore, a native iOS read-later app sold by subscription, with a share extension, a Supabase backend and Python AI workers.",
-          "Froze AI Commerce Ready, my Shopify App Store app for AI shopping readiness, once Shopify made its core check free, and moved my focus to Replai and ReadShore.",
         ],
       },
       {
@@ -77,7 +74,6 @@ export const en = {
         bullets: [
           "Led a cross-department project that reconciled conflicting hospital identifiers across Finance, Supply Chain, Business Success and Sales: one key for about 10,000 healthcare organizations, so several separate systems could share data.",
           "Designed the Snowflake warehouse and its star schema with dbt, cutting reporting time by 80%.",
-          "Used an LLM agent to validate healthcare metadata, cutting the manual work by 90%.",
         ],
       },
       {
@@ -88,7 +84,6 @@ export const en = {
         bullets: [
           "Detected SDK spoofing and click fraud across 300+ ad campaigns, saving over $1 million. Campaign managers used my dashboards to block fraudulent traffic and recover costs from upstream providers.",
           "Raised ROI by 5 to 40% by refining AI bidding with rule-based adjustments, validated with A/B tests.",
-          "Cut reporting time by 90% with automated Airflow and SQL pipelines feeding Grafana and Tableau dashboards.",
         ],
       },
       {
@@ -101,6 +96,25 @@ export const en = {
           "At Sinlead, built over 30 enterprise-plan dashboards on the Cyberbiz e-commerce platform and onboarded mid-size and large merchants onto them.",
         ],
       },
+    ],
+  },
+  build: {
+    title: "How I Build",
+    lead: "I run Claude Code and Codex agents in parallel, each in its own worktree, under a harness I maintain: shared skills, command guards, cross-model review and release checks.",
+    contributions_label: "contributions in the last year",
+    contributions_note:
+      "My personal GitHub account, private repositories included. My NexRex work, over 2,000 merged pull requests, is on a separate account.",
+    report_title: "Building Replai, as analyzed by YC's Paxel",
+    report_alt:
+      "Paxel report cards for Replai: Product Thinker, 103,461 lines, 5 agents at once",
+    report_url: "https://paxel.ycombinator.com/results/q3svyaat",
+    report_cta: "Open the full report",
+    report_note:
+      "Paxel is a Y Combinator tool that reads Claude Code, Codex and Cursor sessions. This report covers the Replai repository up to Sep 30, 2026, under its earlier name, contextra.",
+    stats: [
+      { value: "5", label: "agents at once" },
+      { value: "242", label: "sessions" },
+      { value: "103,461", label: "lines shipped" },
     ],
   },
   work: {

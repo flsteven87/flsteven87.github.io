@@ -6,8 +6,10 @@ import AboutSection from "./AboutSection.astro";
 import ExperienceSection from "./ExperienceSection.astro";
 import OpenSourceSection from "./OpenSourceSection.astro";
 import ContactSection from "./ContactSection.astro";
+import BuildSection from "./BuildSection.astro";
 import { t, run, type Locale } from "../i18n";
 import { getProjects } from "../lib/notion";
+import { getContributionCalendar } from "../lib/github";
 
 interface Props {
   lang: Locale;
@@ -15,7 +17,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const i = t(lang);
-const projects = await getProjects();
+const [projects, calendar] = await Promise.all([getProjects(), getContributionCalendar()]);
 ---
 
 <Layout title={i.meta.title} description={i.meta.description} lang={lang}>
@@ -26,26 +28,26 @@ const projects = await getProjects();
     intro={i.hero.intro}
   />
 
-  <AboutSection
-    title={i.about.title}
-    bio={i.about.bio}
-    skillsTitle={i.about.skills_title}
-    skills={i.about.skills}
+  <BuildSection
+    title={i.build.title}
+    lead={i.build.lead}
+    calendar={calendar}
+    contributionsLabel={i.build.contributions_label}
+    contributionsNote={i.build.contributions_note}
+    reportTitle={i.build.report_title}
+    reportUrl={i.build.report_url}
+    reportCta={i.build.report_cta}
+    reportAlt={i.build.report_alt}
+    reportNote={i.build.report_note}
+    stats={i.build.stats}
   />
 
-  <ExperienceSection
-    title={i.experience.title}
-    roles={i.experience.roles}
-    resumeCta={i.experience.resume_cta}
-    resumeUrl={i.experience.resume_url}
-  />
-
-  <section id="work" class="px-6 py-24">
+  <section id="work" class="px-6 pb-24 pt-8">
     <div class="mx-auto max-w-3xl">
       <h2 class="text-3xl font-bold tracking-tight sm:text-4xl" data-animate>
         {i.work.title}
       </h2>
-      <div class="mt-12 grid gap-6">
+      <div class="mt-12 grid gap-6 sm:grid-cols-2">
         {
           projects.map((project) => (
             <ProjectCard
@@ -67,6 +69,20 @@ const projects = await getProjects();
       </div>
     </div>
   </section>
+
+  <AboutSection
+    title={i.about.title}
+    bio={i.about.bio}
+    skillsTitle={i.about.skills_title}
+    skills={i.about.skills}
+  />
+
+  <ExperienceSection
+    title={i.experience.title}
+    roles={i.experience.roles}
+    resumeCta={i.experience.resume_cta}
+    resumeUrl={i.experience.resume_url}
+  />
 
   <OpenSourceSection title={i.opensource.title} items={i.opensource.items} />
 

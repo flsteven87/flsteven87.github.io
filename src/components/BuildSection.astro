@@ -1,0 +1,137 @@
+---
+import type { ContributionCalendar } from "../lib/github";
+
+interface Stat {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  lead: string;
+  calendar: ContributionCalendar;
+  contributionsLabel: string;
+  contributionsNote: string;
+  reportTitle: string;
+  reportUrl: string;
+  reportCta: string;
+  reportAlt: string;
+  reportNote: string;
+  stats: readonly Stat[];
+}
+
+const {
+  title,
+  lead,
+  calendar,
+  contributionsLabel,
+  contributionsNote,
+  reportTitle,
+  reportUrl,
+  reportCta,
+  reportAlt,
+  reportNote,
+  stats,
+} = Astro.props;
+
+const CELL = 10;
+const GAP = 3;
+const STEP = CELL + GAP;
+const width = calendar.weeks.length * STEP - GAP;
+const height = 7 * STEP - GAP;
+const total = calendar.total.toLocaleString("en-US");
+const fills = [
+  "var(--color-border)",
+  "color-mix(in srgb, var(--color-accent) 35%, var(--color-surface))",
+  "color-mix(in srgb, var(--color-accent) 55%, var(--color-surface))",
+  "color-mix(in srgb, var(--color-accent) 78%, var(--color-surface))",
+  "var(--color-accent-hover)",
+];
+---
+
+<section id="build" class="px-6 pb-24 pt-8">
+  <div class="mx-auto max-w-3xl">
+    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl" data-animate>{title}</h2>
+    <p class="mt-4 text-lg leading-relaxed text-text-secondary" data-animate>{lead}</p>
+
+    <figure class="mt-10 rounded-xl border border-border bg-surface p-5 sm:p-6" data-animate>
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span class="num text-3xl font-bold tracking-tight tabular-nums">{total}</span>
+        <span class="text-text-secondary">{contributionsLabel}</span>
+      </div>
+      <div class="mt-5 overflow-x-auto" dir="rtl">
+        <svg
+          dir="ltr"
+          class="block w-full min-w-[34rem]"
+          viewBox={`0 0 ${width} ${height}`}
+          role="img"
+          aria-label={`${total} ${contributionsLabel}`}
+        >
+          {
+            calendar.weeks.map((week, x) =>
+              week.map((day) => (
+                <rect
+                  x={x * STEP}
+                  y={new Date(`${day.date}T00:00:00Z`).getUTCDay() * STEP}
+                  width={CELL}
+                  height={CELL}
+                  rx="2"
+                  fill={fills[day.level]}
+                />
+              )),
+            )
+          }
+        </svg>
+      </div>
+      <figcaption class="mt-4 text-sm leading-relaxed text-text-secondary">
+        {contributionsNote}
+        <a
+          href="https://github.com/flsteven87"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent transition-colors hover:text-accent-hover"
+          lang="en">github.com/flsteven87</a
+        >
+      </figcaption>
+    </figure>
+
+    <figure class="mt-6 overflow-hidden rounded-xl border border-border bg-surface" data-animate>
+      <a href={reportUrl} target="_blank" rel="noopener noreferrer" class="group block">
+        <img
+          src="/paxel-replai.webp"
+          alt={reportAlt}
+          width="1440"
+          height="841"
+          loading="lazy"
+          class="block w-full transition-opacity group-hover:opacity-90"
+        />
+      </a>
+      <div class="p-5 sm:p-6">
+        <h3 class="text-xl font-semibold tracking-tight">{reportTitle}</h3>
+        <dl class="mt-5 grid gap-2 sm:grid-cols-3 sm:gap-4">
+          {
+            stats.map((s) => (
+              <div class="flex min-w-0 items-baseline gap-2 sm:block">
+                <dt class="sr-only">{s.label}</dt>
+                <dd class="num text-2xl font-bold tracking-tight tabular-nums sm:text-3xl">{s.value}</dd>
+                <dd class="text-sm text-text-secondary sm:mt-1">{s.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="mt-5 text-sm leading-relaxed text-text-secondary">{reportNote}</p>
+        <a
+          href={reportUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
+        >
+          {reportCta}
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7m0 0H8m9 0v9"></path>
+          </svg>
+        </a>
+      </div>
+    </figure>
+  </div>
+</section>
