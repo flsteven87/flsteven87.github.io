@@ -21,8 +21,8 @@ export const zh = {
   about: {
     title: "關於我",
     bio: [
-      "在 NexRex，我負責一個跑者與教練訓練平台的架構，這個平台是我和共同創辦人一起做出來的。在我自己的公司 AIthentic，我做了 Replai，讓團隊建立、測試並發布 AI 客服 agent；也做了 ReadShore，一款訂閱制的 iOS 稍後閱讀 app，裡面的 agent 會根據你存下來的內容回答。",
-      "這些工作有很大一部分，是讓產品能被別人的 agent 直接使用：我做過或帶上線五個 MCP server，包括開源的 llm-wiki-mcp。在這之前，我在 Appier 與 Novo Nordisk 做了七年的數據與分析，畢業於台大心理系。",
+      "在 NexRex，我負責跑者與教練訓練平台的架構，這個平台是我和共同創辦人一起做出來的。在我自己的公司 AIthentic，我做了 Replai，讓團隊建立、測試並發布 AI 客服 agent；也做了 ReadShore，一款訂閱制的 iOS 稍後閱讀 app，裡面的 agent 會根據你存下來的內容回答。",
+      "我也讓這些產品能被別人的 agent 直接使用：我做過或帶上線五個 MCP server，包括開源的 llm-wiki-mcp。在這之前，我在 Appier 與 Novo Nordisk 做了七年數據與分析。我畢業於台大心理系。",
     ],
     skills_title: "技術領域",
     skills: [
@@ -51,7 +51,7 @@ export const zh = {
         context: "遠端 · 跑者與教練的 AI 訓練平台 · 超過 1,000 名用戶",
         bullets: [
           "和共同創辦人一起做出 NexRex：教練 Web 後台、兩個品牌的 iOS 與 Android 運動員 app、Python 後端、Strava、Garmin 與 Apple Health 的活動匯入，以及 AI 教練。",
-          "把 AI 教練從舊的多 agent 系統重建成單一 LangGraph agent，帶著每位運動員的歷史與長期記憶，修改訓練計畫前要經過人工核准。",
+          "把 AI 教練從舊的多 agent 系統重建成單一 LangGraph agent。它根據每位運動員的歷史與長期記憶工作，每次修改訓練計畫都要有人核准。",
           "做出 Agent Studio：教練透過引導式訪談描述自己的教學方法，預覽 agent，再發布版本給自己的運動員。",
         ],
       },
@@ -71,7 +71,7 @@ export const zh = {
         dates: "2023 年 6 月 – 2024 年 12 月",
         context: "台北",
         bullets: [
-          "主導跨部門專案，整合財務、供應鏈、Business Success 與業務各自不同的醫院代碼：替約 10,000 家醫療機構建立同一把主鍵，讓原本各自獨立的系統可以共用資料。",
+          "主導跨部門專案，把財務、供應鏈、Business Success 與業務各自不同的醫院代碼整合成同一把主鍵，涵蓋約 10,000 家醫療機構，讓原本各自獨立的系統可以共用資料。",
           "用 dbt 設計 Snowflake 資料倉儲與 star schema，把報表時間縮短 80%。",
         ],
       },
@@ -103,7 +103,7 @@ export const zh = {
     contributions_label: "過去一年的 GitHub 貢獻",
     contributions_note:
       "這是我的個人 GitHub 帳號，包含私有 repository。NexRex 的工作在另一個帳號，合併了超過 2,000 個 pull request，沒有算在這裡。",
-    report_title: "Replai 的開發紀錄，由 YC 的 Paxel 分析",
+    report_title: "我開發 Replai 的 session，由 YC 的 Paxel 分析",
     report_alt: "Replai 的 Paxel 報告卡片：Product Thinker、103,461 行、最多 5 個 agent 同時運行",
     report_url: "https://paxel.ycombinator.com/results/q3svyaat",
     report_cta: "看完整報告",
@@ -126,7 +126,7 @@ export const zh = {
         name: "Codex Browser Recorder",
         url: "https://github.com/flsteven87/codex-browser-recorder",
         description:
-          "Codex plugin，把瀏覽器測試流程錄成本機 MP4，當作 QA 與 review 的證據。已發布八個版本，有 CI、CodeQL 與發版檢查。",
+          "一個 Codex plugin，把瀏覽器測試流程錄成本機 MP4，讓 QA 和 reviewer 看得到實際過程。已發布八個版本，有 CI、CodeQL 與發版檢查。",
       },
       {
         name: "llm-wiki-mcp",
@@ -138,7 +138,7 @@ export const zh = {
         name: "上游回報與收錄",
         url: "https://github.com/flsteven87",
         description:
-          "回報 Orca 與 Archon 的 bug、向 no-mistakes 提出功能需求，三項都已由維護者完成並關閉。Replai 與 ReadShore 透過我被合併的 pull request，收錄在五個社群 MCP 目錄。",
+          "我回報過 Orca 與 Archon 的 bug，也向 no-mistakes 提出功能需求，三項都已由維護者完成並關閉。我的 pull request 被合併後，Replai 與 ReadShore 收錄進五個社群 MCP 目錄。",
       },
     ],
   },
