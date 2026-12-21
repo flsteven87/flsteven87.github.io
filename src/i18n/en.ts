@@ -22,7 +22,7 @@ export const en = {
     title: "About me",
     bio: [
       "At NexRex I lead architecture for a training platform for runners and coaches, which I co-built with my cofounder. At AIthentic, my own company, I built Replai, where teams build, test and publish AI support agents, and ReadShore, a subscription iOS reading app with an agent that answers from what you saved.",
-      "I also make these products usable by other people's agents: I have built or taken to production five MCP servers, including the open-source llm-wiki-mcp. Before that I spent seven years in data and analytics at Appier and Novo Nordisk. I studied psychology at National Taiwan University.",
+      "I also make these products usable by other people's agents: I have built or taken to production five MCP servers, including the open-source llm-wiki-mcp. My 8+ years in data and analytics span financial research, ad fraud detection at Appier and healthcare analytics at Novo Nordisk. I studied psychology at National Taiwan University.",
     ],
     skills_title: "What I work with",
     skills: [

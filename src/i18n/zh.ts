@@ -22,7 +22,7 @@ export const zh = {
     title: "關於我",
     bio: [
       "在 NexRex，我負責跑者與教練訓練平台的架構，這個平台是我和共同創辦人一起做出來的。在我自己的公司 AIthentic，我做了 Replai，讓團隊建立、測試並發布 AI 客服 agent；也做了 ReadShore，一款訂閱制的 iOS 稍後閱讀 app，裡面的 agent 會根據你存下來的內容回答。",
-      "我也讓這些產品能被別人的 agent 直接使用：我做過或帶上線五個 MCP server，包括開源的 llm-wiki-mcp。在這之前，我在 Appier 與 Novo Nordisk 做了七年數據與分析。我畢業於台大心理系。",
+      "我也讓這些產品能被別人的 agent 直接使用：我做過或帶上線五個 MCP server，包括開源的 llm-wiki-mcp。我做資料分析超過八年，從金融研究、在 Appier 偵測廣告詐欺，到在 Novo Nordisk 分析醫療數據。我畢業於台大心理系。",
     ],
     skills_title: "技術領域",
     skills: [
