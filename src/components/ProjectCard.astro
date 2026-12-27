@@ -1,6 +1,4 @@
 ---
-import { existsSync } from "node:fs";
-
 interface Props {
   name: string;
   tagline: string;
@@ -14,31 +12,15 @@ interface Props {
 
 const { name, tagline, domain, techStack, category, slug, cta, lang } =
   Astro.props;
-// A card shows a screenshot when public/projects/<slug>.webp exists.
-const image = existsSync(`${process.cwd()}/public/projects/${slug}.webp`)
-  ? `/projects/${slug}.webp`
-  : "";
 const prefix = lang === "zh" ? "/zh" : "";
 const href = `${prefix}/projects/${slug}`;
 const hostname = domain ? new URL(domain).hostname : "";
 ---
 
-<a href={href} class:list={["group block", !image && "sm:col-span-2"]} data-animate>
+<a href={href} class="group block" data-animate>
   <article
     class="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-all duration-200 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/5"
   >
-    {
-      image && (
-        <img
-          src={image}
-          alt=""
-          width="1280"
-          height="800"
-          loading="lazy"
-          class="block aspect-[16/10] w-full border-b border-border object-cover object-top"
-        />
-      )
-    }
     <div class="flex flex-1 flex-col p-6">
     <div class="flex items-center gap-3 text-sm text-text-secondary">
       <span

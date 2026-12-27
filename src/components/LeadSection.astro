@@ -12,12 +12,13 @@ interface Product {
 interface Props {
   name: string;
   title: string;
+  background: string;
   statement: string;
   products: readonly Product[];
   lang: "en" | "zh";
 }
 
-const { name, title, statement, products, lang } = Astro.props;
+const { name, title, background, statement, products, lang } = Astro.props;
 const prefix = lang === "zh" ? "/zh" : "";
 ---
 
@@ -28,7 +29,7 @@ const prefix = lang === "zh" ? "/zh" : "";
         {statement}
       </h1>
       <p class="text-lg leading-relaxed text-text-secondary">
-        <span class="font-semibold text-text">{name}</span><br />{title}
+        <span class="font-semibold text-text">{name}</span><br />{title}<br />{background}
       </p>
     </div>
 

@@ -12,11 +12,9 @@ export const zh = {
     contact: "聯絡",
   },
   hero: {
-    greeting: "嗨，我是",
     name: "Steven Wu",
     title: "技術共同創辦人、AI 工程師",
-    intro:
-      "我決定一個 AI 產品該長什麼樣子，然後把它做出來。現在手上是 NexRex 超過 1,000 名用戶的訓練平台，還有我在 AIthentic 自己做的兩個產品。",
+    background: "8 年以上資料分析經驗",
   },
   lead: {
     statement: "我決定 AI 產品該長什麼樣子，然後把它做出來。",
@@ -40,7 +38,7 @@ export const zh = {
       "DeepEval / promptfoo / Langfuse",
       "Claude Code / Codex harness",
       "Python / TypeScript / SQL",
-      "FastAPI / React / Flutter",
+      "FastAPI / React / Swift / Flutter",
       "Supabase / PostgreSQL",
       "GCP Cloud Run / Cloudflare / Docker",
       "Snowflake / dbt / BigQuery / Airflow",
@@ -70,7 +68,7 @@ export const zh = {
         context: "台北 · Replai 與 ReadShore",
         bullets: [
           "做出 Replai：團隊用自己的文件、網站與 GitHub repository 建立 AI 客服 agent，接上網站 widget 或 LINE，在共用收件匣核准草稿或直接接手。NexRex 的 LINE 客服就跑在上面。",
-          "推出 ReadShore：訂閱制的原生 iOS 稍後閱讀 app，包含分享擴充功能、Supabase 後端與 Python AI worker。",
+          "推出訂閱制的稍後閱讀 app ReadShore：我用 Swift 原生開發 iOS app 與分享擴充功能，後端是 Supabase，AI worker 用 Python。",
         ],
       },
       {
@@ -112,7 +110,6 @@ export const zh = {
     contributions_note:
       "這是我的個人 GitHub 帳號，包含私有 repository。NexRex 的工作在另一個帳號，合併了超過 2,000 個 pull request，沒有算在這裡。",
     report_title: "我開發 Replai 的 session，由 YC 的 Paxel 分析",
-    report_alt: "Replai 的 Paxel 報告卡片：Product Thinker、103,461 行、最多 5 個 agent 同時運行",
     report_url: "https://paxel.ycombinator.com/results/q3svyaat",
     report_cta: "看完整報告",
     report_note:
@@ -162,6 +159,7 @@ export const zh = {
   project: {
     tech: "技術棧",
     visit: "前往網站",
+    website: "官網",
     back: "返回首頁",
     details_available: "程式碼不公開，可以另約時間說明。",
   },

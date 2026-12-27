@@ -12,11 +12,9 @@ export const en = {
     contact: "Contact",
   },
   hero: {
-    greeting: "Hi, I'm",
     name: "Steven Wu",
     title: "Technical Cofounder & AI Engineer",
-    intro:
-      "I decide what an AI product should be, and then I build it. Right now that is a coaching platform with over 1,000 users at NexRex, and two products of my own at AIthentic.",
+    background: "8+ years in data and analytics",
   },
   lead: {
     statement: "I decide what an AI product should be, and then I build it.",
@@ -40,7 +38,7 @@ export const en = {
       "DeepEval / promptfoo / Langfuse",
       "Claude Code / Codex harness",
       "Python / TypeScript / SQL",
-      "FastAPI / React / Flutter",
+      "FastAPI / React / Swift / Flutter",
       "Supabase / PostgreSQL",
       "GCP Cloud Run / Cloudflare / Docker",
       "Snowflake / dbt / BigQuery / Airflow",
@@ -71,7 +69,7 @@ export const en = {
         context: "Taipei · Replai and ReadShore",
         bullets: [
           "Built Replai, a SaaS where teams build AI support agents from their documents, websites and GitHub repositories, connect a web widget or LINE, and approve drafts or take over in a shared inbox. NexRex runs its LINE support on it.",
-          "Shipped ReadShore, a native iOS read-later app sold by subscription, with a share extension, a Supabase backend and Python AI workers.",
+          "Shipped ReadShore, a read-later app sold by subscription. I built its iOS app and share extension natively in Swift, with a Supabase backend and Python AI workers.",
         ],
       },
       {
@@ -113,8 +111,6 @@ export const en = {
     contributions_note:
       "My personal GitHub account, private repositories included. My NexRex work, over 2,000 merged pull requests, is on a separate account.",
     report_title: "My Replai sessions, analyzed by YC's Paxel",
-    report_alt:
-      "Paxel report cards for Replai: Product Thinker, 103,461 lines, 5 agents at once",
     report_url: "https://paxel.ycombinator.com/results/q3svyaat",
     report_cta: "Open the full report",
     report_note:
@@ -164,6 +160,7 @@ export const en = {
   project: {
     tech: "Tech stack",
     visit: "Visit site",
+    website: "website",
     back: "Back to home",
     details_available: "The code is private. I can walk through it on request.",
   },

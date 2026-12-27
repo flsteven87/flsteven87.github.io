@@ -18,6 +18,7 @@ export interface Block {
   text: string;
   richText?: RichTextSpan[];
   children?: Block[];
+  lang?: "en" | "zh";
 }
 
 export interface RichTextSpan {

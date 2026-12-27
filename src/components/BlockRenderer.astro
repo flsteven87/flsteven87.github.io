@@ -50,7 +50,7 @@ function parts(text: string): { text: string; han: boolean }[] {
         ) : span.bold ? (
           <strong class="font-semibold text-text">{span.text}</strong>
         ) : (
-          parts(span.text).map((part) =>
+          block.lang === "zh" ? span.text : parts(span.text).map((part) =>
             part.han ? <span class="num" lang="zh-Hant-TW">{part.text}</span> : part.text,
           )
         ),

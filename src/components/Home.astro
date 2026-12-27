@@ -25,6 +25,7 @@ const leadSlugs = new Set<string>(i.lead.products.map((p) => p.slug));
   <LeadSection
     name={i.hero.name}
     title={i.hero.title}
+    background={i.hero.background}
     statement={i.lead.statement}
     products={i.lead.products}
     lang={lang}
@@ -67,7 +68,6 @@ const leadSlugs = new Set<string>(i.lead.products.map((p) => p.slug));
     reportTitle={i.build.report_title}
     reportUrl={i.build.report_url}
     reportCta={i.build.report_cta}
-    reportAlt={i.build.report_alt}
     reportNote={i.build.report_note}
     stats={i.build.stats}
   />

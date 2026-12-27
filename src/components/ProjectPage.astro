@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { existsSync } from "node:fs";
 import BlockRenderer from "./BlockRenderer.astro";
+import { toChinese } from "../lib/case-study-zh";
 import { t, run, type Locale } from "../i18n";
 import type { Project } from "../lib/types";
 
@@ -14,6 +16,13 @@ const i = t(lang);
 const home = lang === "zh" ? "/zh/#work" : "/#work";
 const taglineZh = lang === "zh" && project.taglineZh;
 const tagline = taglineZh ? run(lang, project.taglineZh) : run("en", project.tagline);
+const content = lang === "zh" ? toChinese(project.content) : project.content;
+const lead = i.lead.products.find((p) => p.slug === project.slug);
+const image = lead
+  ? { src: `/projects/${lead.slug}-lead.webp`, alt: lead.alt, width: lead.width, height: lead.height }
+  : existsSync(`${process.cwd()}/public/projects/${project.slug}.webp`)
+    ? { src: `/projects/${project.slug}.webp`, alt: `${project.name} ${i.project.website}`, width: 1280, height: 800 }
+    : undefined;
 const isRepo = project.domain.startsWith("https://github.com/");
 ---
 
@@ -68,8 +77,10 @@ const isRepo = project.domain.startsWith("https://github.com/");
         }
       </header>
 
-      <div class="mt-12" lang="en">
-        <BlockRenderer blocks={project.content} />
+      {image && <img {...image} class="mt-10 block h-auto w-full rounded-xl border border-border" />}
+
+      <div class="mt-12" lang={lang === "zh" ? undefined : "en"}>
+        <BlockRenderer blocks={content} />
       </div>
 
       {
