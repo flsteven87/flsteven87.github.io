@@ -51,7 +51,7 @@ export const zh = {
         context: "遠端 · 跑者與教練的 AI 訓練平台 · 超過 1,000 名用戶",
         bullets: [
           "和共同創辦人一起做出 NexRex：教練 Web 後台、兩個品牌的 iOS 與 Android 運動員 app、Python 後端、Strava、Garmin 與 Apple Health 的活動匯入，以及 AI 教練。",
-          "把 AI 教練從舊的多 agent 系統重建成單一 LangGraph agent。它根據每位運動員的歷史與長期記憶工作，每次修改訓練計畫都要有人核准。",
+          "把 AI 教練從舊的多 agent 系統重建成單一 LangGraph agent。它根據每位運動員的歷史與長期記憶工作，教練透過它修改運動員的訓練計畫時，要先由教練核准。",
           "做出 Agent Studio：教練透過引導式訪談描述自己的教學方法，預覽 agent，再發布版本給自己的運動員。",
         ],
       },

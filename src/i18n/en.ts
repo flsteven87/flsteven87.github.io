@@ -52,7 +52,7 @@ export const en = {
           "Remote · AI training platform for runners and coaches · over 1,000 users",
         bullets: [
           "Co-built NexRex with my cofounder: a coach web console, iOS and Android athlete apps under two brands, a Python backend, activity imports from Strava, Garmin and Apple Health, and an AI coach.",
-          "Rebuilt the AI coach as one LangGraph agent, replacing a legacy multi-agent system. It works from each athlete's history and long-term memory, and a person approves every change it makes to a training plan.",
+          "Rebuilt the AI coach as one LangGraph agent, replacing a legacy multi-agent system. It works from each athlete's history and long-term memory, and coaches approve the changes it makes to their athletes' plans.",
           "Built Agent Studio, where coaches describe their methods in a guided interview, preview the agent and publish a version for their athletes.",
         ],
       },

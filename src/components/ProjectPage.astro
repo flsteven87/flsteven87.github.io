@@ -87,9 +87,13 @@ const isRepo = project.domain.startsWith("https://github.com/");
         )
       }
 
-      <p class="mt-12 text-sm text-text-secondary">
-        {i.project.details_available}
-      </p>
+      {
+        !isRepo && (
+          <p class="mt-12 text-sm text-text-secondary">
+            {i.project.details_available}
+          </p>
+        )
+      }
     </div>
   </article>
 </Layout>
