@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import HeroSection from "./HeroSection.astro";
+import LeadSection from "./LeadSection.astro";
 import ProjectCard from "./ProjectCard.astro";
 import AboutSection from "./AboutSection.astro";
 import ExperienceSection from "./ExperienceSection.astro";
@@ -18,38 +18,26 @@ interface Props {
 const { lang } = Astro.props;
 const i = t(lang);
 const [projects, calendar] = await Promise.all([getProjects(), getContributionCalendar()]);
+const leadSlugs = new Set<string>(i.lead.products.map((p) => p.slug));
 ---
 
 <Layout title={i.meta.title} description={i.meta.description} lang={lang}>
-  <HeroSection
-    greeting={i.hero.greeting}
+  <LeadSection
     name={i.hero.name}
     title={i.hero.title}
-    intro={i.hero.intro}
+    statement={i.lead.statement}
+    products={i.lead.products}
+    lang={lang}
   />
 
-  <BuildSection
-    title={i.build.title}
-    lead={i.build.lead}
-    calendar={calendar}
-    contributionsLabel={i.build.contributions_label}
-    contributionsNote={i.build.contributions_note}
-    reportTitle={i.build.report_title}
-    reportUrl={i.build.report_url}
-    reportCta={i.build.report_cta}
-    reportAlt={i.build.report_alt}
-    reportNote={i.build.report_note}
-    stats={i.build.stats}
-  />
-
-  <section id="work" class="px-6 pb-24 pt-8">
+  <section class="px-6 pb-24 pt-8">
     <div class="mx-auto max-w-3xl">
       <h2 class="text-3xl font-bold tracking-tight sm:text-4xl" data-animate>
         {i.work.title}
       </h2>
       <div class="mt-12 grid gap-6 sm:grid-cols-2">
         {
-          projects.map((project) => (
+          projects.filter((p) => !leadSlugs.has(p.slug)).map((project) => (
             <ProjectCard
               name={project.name}
               tagline={
@@ -69,6 +57,20 @@ const [projects, calendar] = await Promise.all([getProjects(), getContributionCa
       </div>
     </div>
   </section>
+
+  <BuildSection
+    title={i.build.title}
+    lead={i.build.lead}
+    calendar={calendar}
+    contributionsLabel={i.build.contributions_label}
+    contributionsNote={i.build.contributions_note}
+    reportTitle={i.build.report_title}
+    reportUrl={i.build.report_url}
+    reportCta={i.build.report_cta}
+    reportAlt={i.build.report_alt}
+    reportNote={i.build.report_note}
+    stats={i.build.stats}
+  />
 
   <AboutSection
     title={i.about.title}

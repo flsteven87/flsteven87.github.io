@@ -18,6 +18,14 @@ export const en = {
     intro:
       "I decide what an AI product should be, and then I build it. Right now that is a coaching platform with over 1,000 users at NexRex, and two products of my own at AIthentic.",
   },
+  lead: {
+    statement: "I decide what an AI product should be, and then I build it.",
+    products: [
+      { slug: "nexrex", name: "NexRex", role: "Cofounder & tech lead", text: "An AI training platform for runners and coaches, with over 1,000 users. I lead its architecture and rebuilt its AI coach as one agent that knows each athlete's history.", alt: "NexRex coach console, where the AI coach suggests which athletes to look at today", width: 1600, height: 919 },
+      { slug: "replai", name: "Replai", role: "Founder", text: "Teams build AI support agents from their own documents. NexRex runs its LINE support on it.", alt: "Replai answering a billing question and citing its source", width: 1232, height: 495 },
+      { slug: "readshore", name: "ReadShore", role: "Founder", text: "A read-later app for iOS and the web. Your AI agent can search and read what you saved.", alt: "ReadShore library beside Claude answering from saved posts", width: 1232, height: 488 },
+    ],
+  },
   about: {
     title: "About me",
     bio: [
@@ -118,7 +126,7 @@ export const en = {
     ],
   },
   work: {
-    title: "What I've built",
+    title: "Also built",
     cta: "Read case study",
   },
   opensource: {

@@ -31,9 +31,7 @@ async function getBlocks(blockId: string): Promise<Block[]> {
   );
   const data = await res.json();
 
-  const blocks: Block[] = [];
-
-  for (const block of data.results ?? []) {
+  return Promise.all((data.results ?? []).map(async (block: any) => {
     const type = block.type;
     const content = block[type];
 
@@ -47,13 +45,18 @@ async function getBlocks(blockId: string): Promise<Block[]> {
       parsed.children = await getBlocks(block.id);
     }
 
-    blocks.push(parsed);
-  }
-
-  return blocks;
+    return parsed;
+  }));
 }
 
-export async function getProjects(): Promise<Project[]> {
+let projects: Promise<Project[]> | undefined;
+
+/** Every page of one build shares a single read of the database. */
+export function getProjects(): Promise<Project[]> {
+  return (projects ??= readProjects());
+}
+
+async function readProjects(): Promise<Project[]> {
   const res = await fetch(
     `https://api.notion.com/v1/databases/${DATABASE_ID}/query`,
     {
@@ -70,12 +73,10 @@ export async function getProjects(): Promise<Project[]> {
   );
   const data = await res.json();
 
-  const projects: Project[] = [];
-
-  for (const page of data.results ?? []) {
+  return Promise.all((data.results ?? []).map(async (page: any) => {
     const props = page.properties;
 
-    projects.push({
+    return {
       id: page.id,
       name: extractPlainText(props.Name?.title ?? []),
       slug: extractPlainText(props.Slug?.rich_text ?? []),
@@ -89,8 +90,6 @@ export async function getProjects(): Promise<Project[]> {
       order: props.Order?.number ?? 0,
       published: props.Published?.checkbox ?? false,
       content: await getBlocks(page.id),
-    });
-  }
-
-  return projects;
+    };
+  }));
 }
