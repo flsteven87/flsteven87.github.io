@@ -19,7 +19,7 @@ export const zh = {
   lead: {
     statement: "我決定 AI 產品該長什麼樣子，然後把它做出來。",
     products: [
-      { slug: "nexrex", name: "NexRex", role: "共同創辦人暨技術負責人", text: "給跑者與教練的 AI 訓練平台，超過 1,000 名用戶。我負責整體架構，並把 AI 教練重建成單一 agent，讓它記得每位運動員的歷史。", alt: "NexRex 教練後台，AI 教練建議今天先看哪些運動員", width: 1600, height: 919 },
+      { slug: "nexrex", name: "NexRex", role: "共同創辦人暨技術負責人", text: "給跑者與教練的 AI 訓練平台，超過 1,000 名用戶。我負責整體架構，並把 AI 教練重建成單一 agent，讓它記得每位運動員的歷史。", alt: "NexRex 的 AI 教練依一句指令排出運動員的一週課表，下方是兩次跑步的路線圖與配速圖", width: 1600, height: 1008 },
       { slug: "replai", name: "Replai", role: "創辦人", text: "讓團隊用自己的文件建立 AI 客服。NexRex 的 LINE 客服就跑在上面。", alt: "Replai 回答帳務問題並附上來源", width: 1232, height: 495 },
       { slug: "readshore", name: "ReadShore", role: "創辦人", text: "iOS 與網頁版的稍後閱讀 app。你的 AI agent 可以搜尋、閱讀你存下的內容。", alt: "ReadShore 書庫，旁邊是 Claude 根據存下的貼文回答", width: 1232, height: 488 },
     ],
