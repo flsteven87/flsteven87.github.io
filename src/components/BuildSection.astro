@@ -12,10 +12,8 @@ interface Props {
   calendar: ContributionCalendar;
   contributionsLabel: string;
   contributionsNote: string;
-  reportTitle: string;
-  reportUrl: string;
-  reportCta: string;
-  reportNote: string;
+  agentsTitle: string;
+  agentsNote: string;
   stats: readonly Stat[];
 }
 
@@ -25,10 +23,8 @@ const {
   calendar,
   contributionsLabel,
   contributionsNote,
-  reportTitle,
-  reportUrl,
-  reportCta,
-  reportNote,
+  agentsTitle,
+  agentsNote,
   stats,
 } = Astro.props;
 
@@ -94,7 +90,7 @@ const fills = [
     </figure>
 
     <div class="mt-10" data-animate>
-      <h3 class="text-xl font-semibold tracking-tight">{reportTitle}</h3>
+      <h3 class="text-xl font-semibold tracking-tight">{agentsTitle}</h3>
       <dl class="mt-5 grid gap-2 sm:grid-cols-3 sm:gap-4">
         {
           stats.map((s) => (
@@ -106,18 +102,7 @@ const fills = [
           ))
         }
       </dl>
-      <p class="mt-5 text-sm leading-relaxed text-text-secondary">{reportNote}</p>
-      <a
-        href={reportUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
-      >
-        {reportCta}
-        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7m0 0H8m9 0v9"></path>
-        </svg>
-      </a>
+      <p class="mt-5 text-sm leading-relaxed text-text-secondary">{agentsNote}</p>
     </div>
   </div>
 </section>

@@ -110,15 +110,13 @@ export const en = {
     contributions_label: "contributions in the last year",
     contributions_note:
       "My personal GitHub account, private repositories included. My NexRex work, over 2,000 merged pull requests, is on a separate account.",
-    report_title: "My Replai sessions, analyzed by YC's Paxel",
-    report_url: "https://paxel.ycombinator.com/results/q3svyaat",
-    report_cta: "Open the full report",
-    report_note:
-      "Paxel is a Y Combinator tool that reads Claude Code, Codex and Cursor sessions. The report covers the Replai repository up to Sep 30, 2026, under its earlier name, contextra.",
+    agents_title: "Agents running at once, December 2026",
+    agents_note:
+      "Counted from my own Claude Code and Codex session logs on three computers, December 1 to 27. Subagents and automated runs are excluded.",
     stats: [
-      { value: "5", label: "agents at once" },
-      { value: "242", label: "sessions" },
-      { value: "103,461", label: "lines shipped" },
+      { value: "21", label: "agents at the peak" },
+      { value: "10", label: "agents at the median day's peak" },
+      { value: "9", label: "projects open at the peak" },
     ],
   },
   work: {

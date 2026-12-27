@@ -109,15 +109,13 @@ export const zh = {
     contributions_label: "過去一年的 GitHub 貢獻",
     contributions_note:
       "這是我的個人 GitHub 帳號，包含私有 repository。NexRex 的工作在另一個帳號，合併了超過 2,000 個 pull request，沒有算在這裡。",
-    report_title: "我開發 Replai 的 session，由 YC 的 Paxel 分析",
-    report_url: "https://paxel.ycombinator.com/results/q3svyaat",
-    report_cta: "看完整報告",
-    report_note:
-      "Paxel 是 Y Combinator 推出的工具，讀取 Claude Code、Codex 與 Cursor 的 session 紀錄。這份報告涵蓋 Replai 的 repository 到 2026 年 9 月 30 日，報告上的 contextra 是它的舊名。",
+    agents_title: "2026 年 12 月，同時運行的 agent",
+    agents_note:
+      "數字來自我自己三台電腦上的 Claude Code 與 Codex session 紀錄，期間是 12 月 1 日到 27 日，不含 subagent 和自動執行的工作。",
     stats: [
-      { value: "5", label: "個 agent 同時運行" },
-      { value: "242", label: "個 session" },
-      { value: "103,461", label: "行程式碼" },
+      { value: "21", label: "個 agent，最高紀錄" },
+      { value: "10", label: "個 agent，每日最高的中位數" },
+      { value: "9", label: "個專案，最高紀錄當下" },
     ],
   },
   work: {
