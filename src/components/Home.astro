@@ -67,6 +67,8 @@ const leadSlugs = new Set<string>(i.lead.products.map((p) => p.slug));
     contributionsNote={i.build.contributions_note}
     agentsTitle={i.build.agents_title}
     agentsNote={i.build.agents_note}
+    agentsCta={i.build.agents_cta}
+    agentsUrl={lang === "zh" ? "/zh/agents/" : "/agents/"}
     stats={i.build.stats}
   />
 

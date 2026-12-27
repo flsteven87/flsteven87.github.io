@@ -1,3 +1,10 @@
+import agents from "../data/agents.json";
+
+const hours = agents.tools.claude.hours + agents.tools.codex.hours;
+const sessions = agents.tools.claude.sessions + agents.tools.codex.sessions;
+const busyDays = agents.days.filter((d) => d.peak >= 10).length;
+const n = (v: number) => v.toLocaleString("en-US");
+
 export const zh = {
   meta: {
     title: "Steven Wu（Po-Chi Wu）| 技術共同創辦人、AI 工程師",
@@ -112,10 +119,40 @@ export const zh = {
     agents_title: "2026 年 12 月，同時運行的 agent",
     agents_note:
       "數字來自我自己三台電腦上的 Claude Code 與 Codex session 紀錄，期間是 12 月 1 日到 27 日，不含 subagent 和自動執行的工作。",
+    agents_cta: "看整個月的紀錄",
     stats: [
-      { value: "21", label: "個 agent，最高紀錄" },
-      { value: "10", label: "個 agent，每日最高的中位數" },
-      { value: "9", label: "個專案，最高紀錄當下" },
+      { value: n(agents.peak), label: "個 agent，最高紀錄" },
+      { value: n(agents.medianDailyPeak), label: "個 agent，每日最高的中位數" },
+      { value: n(agents.projectsAtPeak), label: "個專案，最高紀錄當下" },
+    ],
+  },
+  agents: {
+    meta: {
+      title: "2026 年 12 月的 coding agent | Steven Wu",
+      description: `最多同時 ${agents.peak} 個 Claude Code 與 Codex agent，逐日紀錄與產出。`,
+    },
+    title: `最多同時 ${agents.peak} 個 coding agent`,
+    intro:
+      "2026 年 12 月，我同時帶著 Claude Code 與 Codex agent 開發多個產品。下圖是每一天同一時刻最多有幾個 agent 在跑。",
+    chart_label: "每天最多同時運行的 agent 數，2026 年 12 月 1 日到 27 日",
+    chart_note: `${agents.days.length} 天裡有 ${busyDays} 天達到 10 個以上。最忙的時候，${agents.peak} 個 agent 分布在 ${agents.projectsAtPeak} 個專案。`,
+    median: `中位數 ${agents.medianDailyPeak}`,
+    unit: "個 agent",
+    day: "日期",
+    output_title: "這個月的數字",
+    output: [
+      { value: n(agents.mergedPullRequests), label: "個合併的 pull request，個人與工作 GitHub 帳號合計" },
+      { value: n(sessions), label: "個 agent session，每個至少進行 10 分鐘" },
+      { value: n(hours), label: "小時的 agent 運行時間，同時跑的 agent 分別計算" },
+    ],
+    tools_title: "各工具的 agent 運行時數",
+    method_title: "計算方式",
+    method: [
+      "資料來自我三台電腦上的 session 紀錄。程式只用時間計算，不取用對話內容。",
+      "一個 agent 的訊息間隔在 5 分鐘以內，就算持續運行。",
+      "只算主要的 session，不含 subagent、程式自動執行的工作，以及進行不到 10 分鐘的 session。",
+      "在電腦之間複製過的 session 只算一次。",
+      "日期以台北時間為準，12 月 27 日算到當天下午。",
     ],
   },
   work: {

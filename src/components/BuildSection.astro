@@ -14,6 +14,8 @@ interface Props {
   contributionsNote: string;
   agentsTitle: string;
   agentsNote: string;
+  agentsCta: string;
+  agentsUrl: string;
   stats: readonly Stat[];
 }
 
@@ -25,6 +27,8 @@ const {
   contributionsNote,
   agentsTitle,
   agentsNote,
+  agentsCta,
+  agentsUrl,
   stats,
 } = Astro.props;
 
@@ -103,6 +107,12 @@ const fills = [
         }
       </dl>
       <p class="mt-5 text-sm leading-relaxed text-text-secondary">{agentsNote}</p>
+      <a
+        href={agentsUrl}
+        class="mt-4 inline-block text-sm font-medium text-accent-hover underline-offset-4 hover:underline"
+      >
+        {agentsCta}
+      </a>
     </div>
   </div>
 </section>

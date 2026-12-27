@@ -1,0 +1,148 @@
+---
+import Layout from "../layouts/Layout.astro";
+import agents from "../data/agents.json";
+import { t, type Locale } from "../i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const i = t(lang);
+const a = i.agents;
+const home = lang === "zh" ? "/zh/#build" : "/#build";
+
+const TICK = 5;
+const top = Math.ceil((agents.peak + 1) / TICK) * TICK;
+const ticks = Array.from({ length: top / TICK + 1 }, (_, k) => k * TICK);
+const pct = (value: number) => `${(value / top) * 100}%`;
+const dateFormat = new Intl.DateTimeFormat(lang === "zh" ? "zh-TW" : "en-US", {
+  month: lang === "zh" ? "numeric" : "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+const days = agents.days.map((d, index) => ({
+  ...d,
+  label: dateFormat.format(new Date(`${d.date}T00:00:00Z`)),
+  tick: index % 7 === 0,
+  busiest: d.peak === agents.peak,
+}));
+
+const tools = [
+  { name: "Claude Code", hours: agents.tools.claude.hours },
+  { name: "Codex", hours: agents.tools.codex.hours },
+];
+const mostHours = Math.max(...tools.map((tool) => tool.hours));
+---
+
+<Layout title={a.meta.title} description={a.meta.description} lang={lang}>
+  <article class="px-6 pb-24 pt-32">
+    <div class="mx-auto max-w-3xl">
+      <a href={home} class="text-sm text-text-secondary transition-colors hover:text-text">
+        {i.project.back}
+      </a>
+      <h1 class="mt-8 text-4xl font-bold tracking-tight sm:text-5xl">{a.title}</h1>
+      <p class="mt-4 text-lg leading-relaxed text-text-secondary">{a.intro}</p>
+
+      <figure class="mt-12">
+        <div class="flex gap-3" aria-hidden="true">
+          <div class="relative h-64 w-5 text-right text-xs tabular-nums text-text-secondary sm:h-80">
+            {ticks.map((v) => <span class="absolute right-0 translate-y-1/2" style={{ bottom: pct(v) }}>{v}</span>)}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="relative h-64 sm:h-80">
+              {ticks.map((v) => <div class="absolute inset-x-0 h-px bg-border" style={{ bottom: pct(v) }} />)}
+              <div class="absolute inset-0 flex">
+                {
+                  days.map((d, index) => (
+                    <div class="group relative flex h-full flex-1 items-end justify-center px-px">
+                      <div
+                        class:list={[
+                          "w-full max-w-6 rounded-t bg-accent transition-colors group-hover:bg-accent-hover",
+                        ]}
+                        style={{ height: pct(d.peak) }}
+                      />
+                      {d.busiest && (
+                        <span
+                          class="absolute mb-1 text-sm font-semibold text-text group-hover:invisible"
+                          style={{ bottom: pct(d.peak) }}
+                        >
+                          {d.peak}
+                        </span>
+                      )}
+                      <div
+                        class:list={[
+                          "num pointer-events-none absolute z-20 hidden mb-2 rounded-md border border-border bg-surface px-3 py-2 text-sm group-hover:block",
+                          index < days.length / 2 ? "left-0" : "right-0",
+                        ]}
+                        style={{ bottom: pct(d.peak) }}
+                      >
+                        <span class="font-semibold text-text">{d.peak} {a.unit}</span>
+                        <span class="ml-2 text-text-secondary">{d.label}</span>
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+              <div
+                class="pointer-events-none absolute inset-x-0 z-10 border-t-[1.5px] border-dashed border-text-secondary"
+                style={{ bottom: pct(agents.medianDailyPeak) }}
+              >
+                <span class="num absolute bottom-1 left-0 text-sm text-text">{a.median}</span>
+              </div>
+            </div>
+            <div class="mt-2 flex text-xs text-text-secondary">
+              {days.map((d) => <span class="num w-0 flex-1">{d.tick && d.label}</span>)}
+            </div>
+          </div>
+        </div>
+        <div class="sr-only">
+          <table>
+            <caption>{a.chart_label}</caption>
+            <thead><tr><th scope="col">{a.day}</th><th scope="col">{a.unit}</th></tr></thead>
+            <tbody>{days.map((d) => <tr><th scope="row">{d.label}</th><td>{d.peak}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <figcaption class="mt-6 text-pretty leading-relaxed text-text-secondary">{a.chart_note}</figcaption>
+      </figure>
+
+      <section class="mt-20">
+        <h2 class="text-2xl font-bold tracking-tight">{a.output_title}</h2>
+        <dl class="mt-6 grid gap-6 sm:grid-cols-3">
+          {
+            a.output.map((o) => (
+              <div class="flex flex-col-reverse justify-end">
+                <dt class="mt-1 text-pretty text-sm leading-relaxed text-text-secondary">{o.label}</dt>
+                <dd class="num text-4xl font-bold tracking-tight">{o.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="mt-20">
+        <h2 class="text-2xl font-bold tracking-tight">{a.tools_title}</h2>
+        <dl class="mt-6 space-y-4">
+          {
+            tools.map((tool) => (
+              <div class="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-3">
+                <dt class="num text-text-secondary" lang="en">{tool.name}</dt>
+                <dd class="flex items-center gap-3">
+                  <span class="h-5 rounded-r bg-accent" style={{ width: `${(tool.hours / mostHours) * 85}%` }} />
+                  <span class="num font-semibold">{tool.hours}</span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="mt-20">
+        <h2 class="text-2xl font-bold tracking-tight">{a.method_title}</h2>
+        <ul class="mt-6 list-disc space-y-3 pl-5 leading-relaxed text-text-secondary marker:text-border">
+          {a.method.map((m) => <li>{m}</li>)}
+        </ul>
+      </section>
+    </div>
+  </article>
+</Layout>

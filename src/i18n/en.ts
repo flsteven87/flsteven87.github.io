@@ -1,3 +1,10 @@
+import agents from "../data/agents.json";
+
+const hours = agents.tools.claude.hours + agents.tools.codex.hours;
+const sessions = agents.tools.claude.sessions + agents.tools.codex.sessions;
+const busyDays = agents.days.filter((d) => d.peak >= 10).length;
+const n = (v: number) => v.toLocaleString("en-US");
+
 export const en = {
   meta: {
     title: "Steven Wu (Po-Chi Wu) | Technical Cofounder & AI Engineer",
@@ -113,10 +120,40 @@ export const en = {
     agents_title: "Agents running at once, December 2026",
     agents_note:
       "Counted from my own Claude Code and Codex session logs on three computers, December 1 to 27. Subagents and automated runs are excluded.",
+    agents_cta: "See the full month",
     stats: [
-      { value: "21", label: "agents at the peak" },
-      { value: "10", label: "agents at the median day's peak" },
-      { value: "9", label: "projects open at the peak" },
+      { value: n(agents.peak), label: "agents at the peak" },
+      { value: n(agents.medianDailyPeak), label: "agents at the median day's peak" },
+      { value: n(agents.projectsAtPeak), label: "projects open at the peak" },
+    ],
+  },
+  agents: {
+    meta: {
+      title: "Coding agents, December 2026 | Steven Wu",
+      description: `Up to ${agents.peak} Claude Code and Codex agents at once, day by day, and what they shipped.`,
+    },
+    title: `Up to ${agents.peak} coding agents at once`,
+    intro:
+      "In December 2026 I directed Claude Code and Codex agents across several products in parallel. This is the most I had running at the same moment on each day.",
+    chart_label: "Most agents running at once, by day, December 1 to 27, 2026",
+    chart_note: `${busyDays} of ${agents.days.length} days reached 10 or more. The busiest moment had ${agents.peak} agents open across ${agents.projectsAtPeak} projects.`,
+    median: `Median ${agents.medianDailyPeak}`,
+    unit: "agents",
+    day: "Day",
+    output_title: "The month in numbers",
+    output: [
+      { value: n(agents.mergedPullRequests), label: "pull requests merged, on my personal and work GitHub accounts" },
+      { value: n(sessions), label: "agent sessions of 10 active minutes or more" },
+      { value: n(hours), label: "agent hours, adding up the agents that ran side by side" },
+    ],
+    tools_title: "Agent hours by tool",
+    method_title: "How I count",
+    method: [
+      "The source is the session logs on my three computers. The script uses only the times, never what was said.",
+      "An agent counts as running while its messages are no more than 5 minutes apart.",
+      "Only main sessions count. Subagents, scripted runs and sessions under 10 active minutes are left out.",
+      "A session copied from one computer to another counts once.",
+      "Days follow Taipei time, and December 27 is counted up to the afternoon.",
     ],
   },
   work: {
